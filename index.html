@@ -174,26 +174,54 @@
   }
 
   /* ---------- stickers ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
+  .lead{
+    margin:0 0 14px;
+    color:var(--muted);
+    font-size:.92rem;
   }
-  .grid button{
+  .sheet{
+    display:block;
+    width:100%;
     padding:0;
     border:1px solid var(--line);
-    border-radius:14px;
+    border-radius:var(--radius);
     overflow:hidden;
-    background:var(--panel);
+    background:#fff;
     cursor:zoom-in;
     line-height:0;
-    aspect-ratio:4/5;
   }
-  .grid img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    padding:10px;
+  .sheet img{width:100%;height:auto}
+  .specs{
+    list-style:none;
+    margin:14px 0 0;
+    padding:0;
+    display:grid;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .specs li{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    background:var(--panel);
+    padding:11px 14px;
+    font-size:.9rem;
+  }
+  .specs b{font-weight:600}
+  .specs span{color:var(--muted);font-size:.85rem;text-align:left}
+  .dl{
+    margin:12px 0 0;
+    font-size:.85rem;
+  }
+  .dl a{
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,182,72,.35);
+    padding-bottom:1px;
   }
 
   /* ---------- footer ---------- */
@@ -251,12 +279,11 @@
 
   @media (min-width:600px){
     .slide{flex-basis:62%}
-    .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+    .specs{grid-template-columns:1fr 1fr}
   }
   @media (min-width:900px){
     header.site{padding:64px 0 36px}
     .slide{flex-basis:46%}
-    .grid{grid-template-columns:repeat(5,1fr)}
     .wrap{padding:0 24px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -286,12 +313,13 @@
       <h2 id="reel-h">الريل</h2>
     </div>
     <div class="reel-frame">
-      <video id="reelVideo" src="reel.mp4" poster="poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video>
+      <video id="reelVideo" src="reel-web.mp4" poster="reel-poster.jpg" controls playsinline preload="metadata" width="540" height="960"></video>
     </div>
     <div class="reel-caption">
       <span class="dot" aria-hidden="true"></span>
-      <p>ريل مونتاج — ٣٠ ثانية، قص وإيقاع على الصوت مع معالجة ألوان.</p>
+      <p>٩١ ثانية، فويس أوفر عربي، عناوين مراحل، سبيد رامب، مونتاج من مادة خام.</p>
     </div>
+    <p class="dl"><a href="reel-original.mp4" download>تحميل النسخة الأصلية (١٠٨٠×١٩٢٠ — ١٣ ميجا)</a></p>
   </section>
 
   <section id="carousel" aria-labelledby="car-h">
@@ -326,18 +354,18 @@
       <span class="num">٣</span>
       <h2 id="st-h">الستيكرات</h2>
     </div>
-    <div class="grid" id="stickerGrid">
-      <button type="button" data-full="sticker-01.png" aria-label="تكبير ستيكر ١"><img src="sticker-01.png" alt="ستيكر ١" loading="lazy"></button>
-      <button type="button" data-full="sticker-02.png" aria-label="تكبير ستيكر ٢"><img src="sticker-02.png" alt="ستيكر ٢" loading="lazy"></button>
-      <button type="button" data-full="sticker-03.png" aria-label="تكبير ستيكر ٣"><img src="sticker-03.png" alt="ستيكر ٣" loading="lazy"></button>
-      <button type="button" data-full="sticker-04.png" aria-label="تكبير ستيكر ٤"><img src="sticker-04.png" alt="ستيكر ٤" loading="lazy"></button>
-      <button type="button" data-full="sticker-05.png" aria-label="تكبير ستيكر ٥"><img src="sticker-05.png" alt="ستيكر ٥" loading="lazy"></button>
-      <button type="button" data-full="sticker-06.png" aria-label="تكبير ستيكر ٦"><img src="sticker-06.png" alt="ستيكر ٦" loading="lazy"></button>
-      <button type="button" data-full="sticker-07.png" aria-label="تكبير ستيكر ٧"><img src="sticker-07.png" alt="ستيكر ٧" loading="lazy"></button>
-      <button type="button" data-full="sticker-08.png" aria-label="تكبير ستيكر ٨"><img src="sticker-08.png" alt="ستيكر ٨" loading="lazy"></button>
-      <button type="button" data-full="sticker-09.png" aria-label="تكبير ستيكر ٩"><img src="sticker-09.png" alt="ستيكر ٩" loading="lazy"></button>
-      <button type="button" data-full="sticker-10.png" aria-label="تكبير ستيكر ١٠"><img src="sticker-10.png" alt="ستيكر ١٠" loading="lazy"></button>
-    </div>
+    <p class="lead">حزمة ستيكرات عيد — ٢٠ تصميم جاهزة للطبع.</p>
+    <button class="sheet" type="button" data-full="stickers-preview.png" aria-label="تكبير معاينة الستيكرات">
+      <img src="stickers-preview.png" alt="معاينة ستيكرات العيد العشرة" loading="lazy">
+    </button>
+    <ul class="specs">
+      <li><b>٢٠ تصميم</b><span>١٠ أشكال و١٠ نصوص</span></li>
+      <li><b>مقاسين</b><span>٤٠×٤٠ مم و٤٠×١٢ مم</span></li>
+      <li><b>دقة ٣٠٠ DPI</b><span>خلفية شفافة PNG</span></li>
+      <li><b>PDF فيكتور</b><span>جاهز للطبع</span></li>
+      <li><b>SVG مفتوح</b><span>قابل للتعديل</span></li>
+      <li><b>ورقة A3</b><span>٣٦ مجموعة بعلامات قص</span></li>
+    </ul>
   </section>
 
 </main>
