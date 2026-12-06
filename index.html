@@ -262,6 +262,11 @@
     border-radius:10px;
     cursor:zoom-in;
   }
+  .lb.zoomed .stage{
+    display:block;
+    min-height:0;
+    padding:0;
+  }
   .lb img.zoom{
     width:230%;
     max-width:none;
@@ -466,6 +471,7 @@
     lbImg.classList.remove('zoom');
     lb.scrollTop = 0;
     lb.scrollLeft = 0;
+    lbCap.dataset.base = caption || '';
     lbCap.textContent = (caption ? caption + ' — ' : '') + 'اضغط على الصورة للتكبير';
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -473,6 +479,7 @@
   }
   function close(){
     lb.classList.remove('open');
+    lb.classList.remove('zoomed');
     lbImg.classList.remove('zoom');
     lbImg.src = '';
     document.body.style.overflow = '';
@@ -486,7 +493,12 @@
       open(btn.getAttribute('data-full'), img ? img.alt : '', img ? img.alt : '');
       return;
     }
-    if (e.target === lbImg){ lbImg.classList.toggle('zoom'); return; }
+    if (e.target === lbImg){
+      var z = lbImg.classList.toggle('zoom');
+      lb.classList.toggle('zoomed', z);
+      lbCap.textContent = z ? 'اضغط على الصورة للتصغير' : (lbCap.dataset.base ? lbCap.dataset.base + ' — ' : '') + 'اضغط على الصورة للتكبير';
+      return;
+    }
     if (e.target === lb || e.target === lbStage || e.target === lbClose) close();
   });
 
